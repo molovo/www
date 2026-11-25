@@ -28,7 +28,8 @@
     max-width: 100vw
     width: 100vw
 
-    .content-figure__image
+    .content-figure__image,
+    .content-figure__video
       flex-basis: 100%
 
     @media (min-width: $breakpoint-desktop)
@@ -45,6 +46,7 @@
   &__image,
   &__video
     flex: 1 1
+    min-width: 0
     position: relative
     width: 100%
 

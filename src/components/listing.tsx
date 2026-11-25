@@ -64,7 +64,6 @@ const Listing = ({ posts }: Props) => {
               )}
               <Link
                 href={`/writing/${slug}`}
-                prefetch={true}
                 className="writing__post-link"
               >
                 <h2

@@ -26,8 +26,13 @@ for (const [path, text] of [
 test('home → case study is instant', async ({ page }) => {
   await page.goto('/')
 
+  // Links only fully prefetch once hovered
+  const link = page.locator('main a[href="/studies/joonbyrd"]').first()
+  await link.hover()
+  await page.waitForLoadState('networkidle')
+
   await instant(page, async () => {
-    await page.locator('main a[href="/studies/joonbyrd"]').first().click()
+    await link.click()
     await page.waitForURL('**/studies/joonbyrd')
     await expect(page.locator('.loading-spinner')).toHaveCount(0)
     await expect(
@@ -39,8 +44,13 @@ test('home → case study is instant', async ({ page }) => {
 test('writing → article is instant', async ({ page }) => {
   await page.goto('/writing')
 
+  // Links only fully prefetch once hovered
+  const link = page.locator('a[href="/writing/lost-at-sea"]').first()
+  await link.hover()
+  await page.waitForLoadState('networkidle')
+
   await instant(page, async () => {
-    await page.locator('a[href="/writing/lost-at-sea"]').first().click()
+    await link.click()
     await page.waitForURL('**/writing/lost-at-sea')
     await expect(page.locator('h1.article__title')).toContainText('Lost at Sea')
     await expect(page.locator('.article__content')).toBeVisible()
@@ -52,10 +62,18 @@ test('writing → article is instant', async ({ page }) => {
 
 test('menu → case study is instant', async ({ page }) => {
   await page.goto('/writing')
+  await page.waitForLoadState('networkidle')
   await page.locator('[class*=menu-toggle]').first().click()
+  await expect(page.locator('#nav')).toHaveAttribute('aria-hidden', 'false')
+  await page.locator('.menu button', { hasText: 'Work' }).click()
+
+  // Links only fully prefetch once hovered
+  const link = page.locator('.menu a[href="/studies/redistribute"]').first()
+  await link.hover()
+  await page.waitForLoadState('networkidle')
 
   await instant(page, async () => {
-    await page.locator('.menu a[href="/studies/redistribute"]').first().click()
+    await link.click()
     await page.waitForURL('**/studies/redistribute')
     await expect(page.locator('.loading-spinner')).toHaveCount(0)
     await expect(page.locator('.case-study__section-title').first()).toBeVisible()

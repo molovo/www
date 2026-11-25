@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
 
   // Optionally, add any other Next.js config below
   images: {
+    // Default list minus 3840, which no layout needs
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     remotePatterns: [
       {
         protocol: 'https',

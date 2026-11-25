@@ -2,7 +2,8 @@ import { colors } from '../index.mdx'
 
 import ImageWall from '@/components/image-wall'
 import ContentImage from '@/components/content-image'
-import ContentVideo from '@/components/content-video'
+import ContentFigure from '@/components/content-figure'
+import AutoplayVideo from '@/components/autoplay-video'
 import SyncedScroll from '@/components/synced-scroll'
 
 import backgroundImage from '@/images/studies/redistribute/mask.png'
@@ -88,10 +89,17 @@ Second to the reading experience is discoverability, allowing repeat visitors to
   size="container-width"
 />
 
-<ContentVideo
-  caption="The search functionality"
-  url="/video/studies/redistribute/search.mov"
-/>
+<ContentFigure size="standard" caption="The search functionality">
+  <AutoplayVideo
+    src="/video/studies/redistribute/search.mp4"
+    poster="/video/studies/redistribute/search-poster.webp"
+    aria-label="A screen recording of the search functionality on the Redistribute Magazine website"
+    width={1600}
+    height={920}
+    className="content-figure__video"
+    style={{ height: 'auto' }}
+  />
+</ContentFigure>
 
 <ContentImage
   src={nav}

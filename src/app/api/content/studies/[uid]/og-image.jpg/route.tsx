@@ -1,11 +1,11 @@
-const getScreenshot = async (uid: string) => {
+const getScreenshot = async (origin: string, uid: string) => {
   const puppeteer = await import('puppeteer')
 
   const browser = await puppeteer.launch()
   const page = await browser.newPage()
   await page.setViewport({ width: 1200, height: 630 })
   await page.goto(
-    `https://molovo.co/api/content/studies/${uid}/og-image.jpg/html`,
+    `${origin}/api/content/studies/${uid}/og-image.jpg/html`,
     {
       waitUntil: 'networkidle2',
     },
@@ -28,12 +28,15 @@ export async function GET(
   { params }: { params: Promise<{ uid: string }> },
 ) {
   const { uid } = await params
-  const screenshot = await getScreenshot(uid)
+  const screenshot = await getScreenshot(new URL(request.url).origin, uid)
 
   return new Response(screenshot, {
     headers: {
       'Cache-Control': 'public, max-age=15552000',
-      'Content-Type': 'image/jpg',
+      // Cache on Netlify's CDN so puppeteer only runs once per deploy
+      'Netlify-CDN-Cache-Control':
+        'public, durable, max-age=86400, stale-while-revalidate=31536000',
+      'Content-Type': 'image/jpeg',
     },
   })
 }

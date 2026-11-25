@@ -1,3 +1,5 @@
+'use client'
+
 import NextLink, { LinkProps as NextLinkProps } from 'next/link'
 import {
   AnchorHTMLAttributes,
@@ -5,22 +7,24 @@ import {
   ForwardedRef,
   PropsWithChildren,
   forwardRef,
+  useState,
 } from 'react'
 import { isExternalLink } from '@superrb/react-addons/utils'
 
 type Props = PropsWithChildren<
   | AnchorHTMLAttributes<HTMLAnchorElement>
   | ButtonHTMLAttributes<HTMLButtonElement>
-  | NextLinkProps
+  | Omit<NextLinkProps, 'prefetch'>
 > & {
   href?: string
-  prefetch?: NextLinkProps['prefetch']
 }
 
 const Link = (
-  { href, children, prefetch, ...props }: Props,
+  { href, children, ...props }: Props,
   ref: ForwardedRef<HTMLAnchorElement | HTMLButtonElement>,
 ) => {
+  const [active, setActive] = useState(false)
+
   if (!href) {
     return (
       <button
@@ -48,12 +52,29 @@ const Link = (
     )
   }
 
+  const { onMouseEnter, onFocus, onTouchStart, ...rest } =
+    props as AnchorHTMLAttributes<HTMLAnchorElement>
+
+  // Prefetch the shared App Shell up front, but only fetch the full
+  // page once the user shows intent (hover, focus or touch)
   return (
     <NextLink
       ref={ref as ForwardedRef<HTMLAnchorElement>}
       href={href}
-      prefetch={prefetch}
-      {...(props as Omit<NextLinkProps, 'href'>)}
+      {...(rest as Omit<NextLinkProps, 'href'>)}
+      prefetch={active ? true : 'auto'}
+      onMouseEnter={(e) => {
+        setActive(true)
+        onMouseEnter?.(e)
+      }}
+      onFocus={(e) => {
+        setActive(true)
+        onFocus?.(e)
+      }}
+      onTouchStart={(e) => {
+        setActive(true)
+        onTouchStart?.(e)
+      }}
     >
       {children}
     </NextLink>

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**molovo.next** is a sophisticated Next.js 15.4.2 portfolio website for James Dinsdale (molovo), a designer and developer from Poole, UK. The project showcases design work, case studies, open source projects, and blog articles using modern web technologies with a focus on performance, accessibility, and user experience.
+**molovo.next** is a sophisticated Next.js 16 portfolio website for James Dinsdale (molovo), a designer and developer from Poole, UK. The project showcases design work, case studies, open source projects, and blog articles using modern web technologies with a focus on performance, accessibility, and user experience.
 
 **Key Characteristics:**
 
@@ -16,7 +16,7 @@
 
 ### Tech Stack
 
-- **Framework:** Next.js 15.4.2 with App Router
+- **Framework:** Next.js 16 with App Router, Cache Components and Partial Prefetching
 - **Frontend:** React 19.1.0, TypeScript 5.8.3
 - **Styling:** Sass with component-based architecture
 - **Content:** MDX with file-based content management
@@ -267,11 +267,10 @@ The project uses an **accessibility-first testing approach**:
 - **ISR Support:** Incremental Static Regeneration for content updates
 - **RSS Generation:** Dynamic RSS feed from posts and studies
 
-### Middleware (`src/middleware.ts`)
+### Media & Prefetching
 
-- Minimal implementation for pathname extraction
-- Adds `x-pathname` header for SSR routing decisions
-- Currently processes all requests (empty matcher)
+- `Link` (`src/components/link.tsx`) prefetches the App Shell up front and the full page only on hover, focus or touch
+- Case study videos are silent H.264 MP4s in `public/video/` with WebP posters, played in view by `AutoplayVideo`
 
 ### External Integrations
 

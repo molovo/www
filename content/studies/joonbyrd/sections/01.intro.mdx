@@ -1,6 +1,6 @@
 import backgroundImage from '@/images/studies/joonbyrd/bg3.webp'
-import productLineup from '@/images/studies/joonbyrd/serum.gif'
-import ContentImage from '@/components/content-image'
+import ContentFigure from '@/components/content-figure'
+import AutoplayVideo from '@/components/autoplay-video'
 import { colors } from '../index.mdx'
 
 export const metadata = {
@@ -30,9 +30,15 @@ When JoonByrd came to Superrb, they were just getting started. They had this ama
 
 Bringing this vision to life online, the site had to feel clean and professional, with a sense of discovery and personality&mdash;something that stood out but didn’t overwhelm.
 
-<ContentImage
-  size="full-width"
-  src={productLineup}
-  alt="An animated image showing the Daydreamer body serum, a Joonbyrd product. The image alternates between a boxed an unboxed version of the product."
-  style={{ aspectRatio: '21/9', objectFit: 'cover' }}
-/>
+<ContentFigure size="full-width">
+  <AutoplayVideo
+    src="/video/studies/joonbyrd/serum.mp4"
+    poster="/video/studies/joonbyrd/serum-poster.webp"
+    role="img"
+    aria-label="An animated image showing the Daydreamer body serum, a Joonbyrd product. The image alternates between a boxed an unboxed version of the product."
+    width={1600}
+    height={1600}
+    className="content-figure__image"
+    style={{ aspectRatio: '21/9', objectFit: 'cover', height: 'auto' }}
+  />
+</ContentFigure>

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from '@/components/image'
+import AutoplayVideo from './autoplay-video'
 import ContentFigure, {
   ContentFigureCaption,
   ContentFigureProps,
@@ -19,7 +20,7 @@ const ImageWall = ({
   style = {},
   zoomable = true,
 }: {
-  images: (ZoomableImage & { video?: string })[]
+  images: (ZoomableImage & { video?: string; poster?: string })[]
   caption?: string
   embedCaption?: boolean
   layout?: 'contain' | 'cover'
@@ -43,16 +44,17 @@ const ImageWall = ({
         suppressHydrationWarning
       >
         {images.map(
-          ({ image, video, alt, sizes, style, allowScroll = false }, index) =>
+          (
+            { image, video, poster, alt, sizes, style, allowScroll = false },
+            index,
+          ) =>
             video ? (
-              <video
+              <AutoplayVideo
                 key={index}
                 src={video}
+                poster={poster}
+                aria-label={alt}
                 width="100%"
-                autoPlay
-                playsInline
-                muted
-                loop
                 className="image-wall__image"
                 style={style}
               />
