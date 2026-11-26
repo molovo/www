@@ -1,9 +1,16 @@
+import { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
-import Feed, { Post } from './feed'
+import Feed, { FeedItem } from './feed'
 import { feedUrl } from './feed-url'
 
+export const metadata: Metadata = {
+  title: 'Feed',
+  description: 'Short thoughts, links and the occasional rant from Bluesky.',
+  alternates: { canonical: 'https://molovo.co/feed' },
+}
+
 const getFirstPage = async (): Promise<{
-  feed: { post: Post }[]
+  feed: FeedItem[]
   cursor: string | null
 }> => {
   'use cache'
