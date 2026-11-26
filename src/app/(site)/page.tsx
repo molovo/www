@@ -1,15 +1,14 @@
-import Hero from '@/components/homepage/hero'
 import { Organization, Person, WebSite } from 'schema-dts'
+import { Metadata } from 'next'
 import Schema from '@/components/schema'
-
+import MenuCaseStudies from '@/components/menu-case-studies'
+import SetHeaderStyle from '@/components/set-header-style'
 import { getStudies } from '@/data/studies'
 import { getProjects } from '@/data/projects'
 import { getPosts } from '@/data/posts'
-import { Metadata } from 'next'
-
-import Awards from '@/components/homepage/awards'
-import OpenSource from '@/components/homepage/open-source'
-import Writing from '@/components/homepage/writing'
+import OpenSource from '@/components/home/open-source'
+import Listing from '@/components/listing'
+import Button from '@/components/button'
 
 export const metadata: Metadata = {
   title: {
@@ -55,9 +54,8 @@ const consolidatedJsonLd = {
 }
 
 export default async function Page() {
-  // Fetch all data in parallel for performance
   const [studies, projects, posts] = await Promise.all([
-    getStudies(['joonbyrd', 'redistribute', 'vixen-fitness']),
+    getStudies(),
     getProjects([
       'live-node-list',
       'consumer',
@@ -69,43 +67,87 @@ export default async function Page() {
     getPosts(['lost-at-sea', 'perpetually-online', 'the-view-from-above']),
   ])
 
-  const content = {
-    hero: {
-      title: 'Hi, I&apos;m James.<br />I make websites.',
-      studies,
-    },
-    awards: {
-      title: 'Turns out, the big names have _great taste_.',
-      subtitle:
-        'My work has been recognised by some of the industryʼs top players.',
-    },
-    projects: {
-      title: 'Some things are _too good_ to keep to myself.',
-      subtitle:
-        'I build open source tools, because good ideas are better when shared.',
-      projects,
-      link: {
-        url: 'https://github.com/molovo',
-        label: 'View more on Github',
-      },
-    },
-    writing: {
-      title: 'I _write_ about design, development, and the web.',
-      subtitle: 'Here are a few of my favourite articles.',
-      posts,
-      link: {
-        url: '/writing',
-        label: 'View all articles',
-      },
-    },
-  }
-
   return (
     <>
-      <Hero {...content.hero} />
-      <Awards {...content.awards} />
-      <OpenSource {...content.projects} />
-      <Writing {...content.writing} />
+      <section className="home">
+        <SetHeaderStyle style="red" />
+        <div className="home__hero">
+          <h1 className="home__title">
+            Hi, I&apos;m James.
+            <br />I turn caffeine into beautiful websites{' '}
+            <span className="swash" data-character="F">
+              like these
+            </span>
+            .
+          </h1>
+        </div>
+
+        <div className="home__case-studies">
+          <MenuCaseStudies
+            studies={studies}
+            visible={true}
+            id="home-case-studies-list"
+          />
+        </div>
+
+        <div className="home__awards">
+          <h2 className="home__section-title">Apparently, the judges agree.</h2>
+          <p>
+            <em>Awwwards</em> have given my work a{' '}
+            <a href="https://www.awwwards.com/sites/superrb">Site of the Day</a>
+            , a{' '}
+            <a href="https://www.awwwards.com/sites/superrb">Developer Award</a>{' '}
+            and two{' '}
+            <a href="https://www.awwwards.com/sites/joonbyrd">Honorable</a>{' '}
+            <a href="https://www.awwwards.com/sites/octaevo">Mentions</a>, and
+            twice shortlisted it for{' '}
+            <a href="https://annual.awwwards.com">Site of the Year</a>.
+          </p>
+          <p>
+            <em>CSS Design Awards</em> went for{' '}
+            <a href="https://www.cssdesignawards.com/sites/superrb/34642/">
+              Site of the Day
+            </a>
+            ,{' '}
+            <a href="https://www.cssdesignawards.com/sites/superrb/34642/">
+              Best Innovation
+            </a>
+            ,{' '}
+            <a href="https://www.cssdesignawards.com/sites/superrb/34642/">
+              Best UI
+            </a>{' '}
+            and{' '}
+            <a href="https://www.cssdesignawards.com/sites/superrb/34642/">
+              Best UX
+            </a>
+            .
+          </p>
+        </div>
+
+        <OpenSource
+          title="Things I made late at night."
+          link={{
+            url: 'https://github.com/molovo',
+            label: 'View more on Github',
+          }}
+          projects={projects}
+        />
+
+        <div className="home__writing">
+          <h2 className="home__section-title">I also write things down.</h2>
+
+          <div className="writing__content">
+            <Listing posts={posts} />
+          </div>
+
+          <div className="writing__footer">
+            <Button href="/writing" className="writing__link">
+              View all articles
+            </Button>
+          </div>
+        </div>
+        <SetHeaderStyle style="red" />
+      </section>
       <Schema content={consolidatedJsonLd} />
     </>
   )

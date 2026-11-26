@@ -7,7 +7,6 @@ export type HeaderStyle =
   | 'red'
   | 'red-white'
   | 'white-black'
-  | 'white-red'
   | undefined
 export type Color = CSSProperties['color'] | undefined
 

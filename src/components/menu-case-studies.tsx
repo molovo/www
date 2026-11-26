@@ -13,16 +13,18 @@ import CustomScrollbar from './custom-scrollbar'
 const MenuCaseStudies = ({
   studies = [],
   visible = false,
+  id = 'case-studies-list',
 }: {
   studies: CaseStudyType[]
   visible: boolean
+  id?: string
 }) => {
   const container = useRef<HTMLUListElement>(null)
   const scrollTimer = useRef<NodeJS.Timeout>(null)
   const [scrolling, setScrolling] = useState<boolean>(false, 'Scrolling')
 
   const studiesElements = useLiveNodeList(
-    '.menu .case-study-item',
+    `#${id} .case-study-item`,
     container.current || undefined,
   )
 
@@ -85,7 +87,7 @@ const MenuCaseStudies = ({
           scrolling ? 'menu__studies-list--scrolling' : ''
         }`}
         ref={container}
-        id="case-studies-list"
+        id={id}
         {...(!visible ? { tabIndex: -1 } : {})}
       >
         {studies.map((study: CaseStudyType) => (

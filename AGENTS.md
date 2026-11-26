@@ -40,7 +40,7 @@ molovo/
 │   │   ├── api/          # API routes
 │   │   └── feed.xml/     # RSS feed generation
 │   ├── components/       # React components
-│   │   └── homepage/     # Landing page sections
+│   │   └── home/         # Landing page sections
 │   ├── data/             # Server-side data fetching
 │   ├── store/            # Zustand state management
 │   ├── stylesheets/      # Sass styling architecture
@@ -97,7 +97,7 @@ All data functions use `'use server'` directive for SSR optimization.
 ### Organization Strategy
 
 - **Flat Structure:** Components organized in a flat hierarchy for easy discovery
-- **Homepage Components:** Dedicated `/homepage` folder for landing page sections
+- **Homepage Components:** Dedicated `/home` folder for landing page sections
 - **Reusable UI:** Highly reusable components (Image, Button, Link, etc.)
 - **Content Components:** Specialized MDX rendering components
 - **Custom Components:** Advanced interactive features with animations

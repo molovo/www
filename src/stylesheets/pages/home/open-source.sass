@@ -7,9 +7,6 @@ $code-comment: #979cac
 $code-string: #e7ee98
 
 .open-source
-  background: $black
-  color: $white
-
   &__projects
     +gutters
     +scrollGutters
@@ -24,15 +21,6 @@ $code-string: #e7ee98
       position: relative
       transform: translateX(-50%)
       width: 100vw
-
-    &:has(.scrollbar:active)
-      .menu__studies-list
-        scroll-behavior: smooth
-        scroll-snap-type: none
-        transition: none
-
-  .loading-spinner
-    color: $code-comment
 
   &__project
     background: $code-background

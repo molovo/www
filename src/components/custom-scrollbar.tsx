@@ -141,6 +141,41 @@ const CustomScrollbar = (
   )
   useEventListener('resize', handleScroll)
 
+  // Arrow keys move one card and Page keys one screen, so steps survive scroll snapping
+  const handleKeyDown = (event: KeyboardEvent) => {
+    const container = controls.current
+    if (!container) {
+      return
+    }
+
+    const [first, second] = Array.from(container.children) as HTMLElement[]
+    const page = container.clientWidth
+    const card = second ? second.offsetLeft - first.offsetLeft : page
+
+    const distance: Record<string, number> = {
+      ArrowLeft: -card,
+      ArrowDown: -card,
+      ArrowRight: card,
+      ArrowUp: card,
+      PageDown: -page,
+      PageUp: page,
+    }
+
+    if (!(event.key in distance)) {
+      return
+    }
+
+    event.preventDefault()
+    container.scrollBy({ left: distance[event.key] })
+  }
+
+  useEventListener(
+    'keydown',
+    handleKeyDown,
+    undefined,
+    progress as RefObject<HTMLInputElement>,
+  )
+
   const updateSliderWidth = () => {
     if (!controls.current) {
       return
@@ -187,6 +222,7 @@ const CustomScrollbar = (
       </style>
       <input
         type="range"
+        step="0.001"
         className={`scrollbar ${className}`}
         ref={progress}
         // Use slider role for proper accessibility semantics
