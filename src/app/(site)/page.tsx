@@ -74,9 +74,9 @@ export default async function Page() {
         <div className="home__hero">
           <h1 className="home__title">
             Hi, I&apos;m James.
-            <br />I turn caffeine into beautiful websites{' '}
+            <br />I turn caffeine into beautiful websites like{' '}
             <span className="swash" data-character="F">
-              like these
+              these
             </span>
             .
           </h1>
