@@ -2,11 +2,11 @@ import { Organization, Person, WebSite } from 'schema-dts'
 import { Metadata } from 'next'
 import Schema from '@/components/schema'
 import MenuCaseStudies from '@/components/menu-case-studies'
-import SetHeaderStyle from '@/components/set-header-style'
 import { getStudies } from '@/data/studies'
 import { getProjects } from '@/data/projects'
 import { getPosts } from '@/data/posts'
 import OpenSource from '@/components/home/open-source'
+import HomeWrapper from '@/components/home/home-wrapper'
 import Listing from '@/components/listing'
 import Button from '@/components/button'
 
@@ -69,8 +69,7 @@ export default async function Page() {
 
   return (
     <>
-      <section className="home">
-        <SetHeaderStyle style="red" />
+      <HomeWrapper>
         <div className="home__hero">
           <h1 className="home__title">
             Hi, I&apos;m James.
@@ -146,8 +145,7 @@ export default async function Page() {
             </Button>
           </div>
         </div>
-        <SetHeaderStyle style="red" />
-      </section>
+      </HomeWrapper>
       <Schema content={consolidatedJsonLd} />
     </>
   )
