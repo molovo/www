@@ -284,12 +284,25 @@ The project uses an **accessibility-first testing approach**:
 - **Umami:** Self-hosted analytics with script proxying
 - **Webmentions:** Social interaction via webmention.io
 - **IndieWeb:** Proper rel="me" links for identity verification
+- **Standard.site:** Posts are mirrored to atproto as `site.standard.document` records under one `site.standard.publication` (see below)
 
 **Content & Media:**
 
 - **Puppeteer:** OG image generation for social media
 - **Image Optimization:** Next.js Image with remote patterns
 - **RSS Feeds:** Combined posts and studies feed
+
+### Standard.site (atproto)
+
+Posts are published to the @molovo.co atproto repo using the [Standard.site](https://standard.site) lexicons, so Bluesky and other atproto readers recognise them as articles.
+
+- `src/utils/standard-site.ts` holds the DID, the fixed publication record key, and `documentRkey()`, which derives each post's record key (a TID) from its slug and date. Because keys are deterministic, the site renders AT-URIs at build time without reading from the PDS
+- `src/app/.well-known/site.standard.publication/route.ts` returns the publication AT-URI, verifying the domain
+- Post pages render `<link rel="site.standard.document" href="at://...">`, which React hoists into `<head>`
+- `scripts/publish-standard-site.ts` (`yarn standard-site:publish [--dry-run]`) parses post metadata from the MDX ESM, builds plain-text `textContent`, normalises cover images and the icon with sharp, then upserts records. Unchanged records are skipped, and document records whose post was deleted, renamed or re-dated are removed
+- Changing a post's slug or date changes its record key, so it becomes a new record
+- `PUBLICATION_RKEY` must never change once published
+- Only `content/posts` is published. Case studies are not
 
 ## 🚀 Build & Deployment
 
@@ -331,6 +344,7 @@ UMAMI_WEBSITE_ID=your_umami_id
 - **Accessibility Testing:** pa11y-ci runs on every push/PR
 - **Quality Gates:** Blocks merges if accessibility issues found
 - **PR Feedback:** Automated comments with test results
+- **Standard.site:** `.github/workflows/standard-site.yml` runs on an Avrea runner (`avrea-ubuntu-latest-1-vcpu`). PRs touching posts get a dry run against the live records; pushes to `main` publish. Needs the `ATPROTO_APP_PASSWORD` repository secret (an app password for @molovo.co)
 
 ## 🔒 Security & Performance
 
