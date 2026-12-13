@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic'
 import LineBreak from '@/components/line-break'
 import Webmentions from '@/components/webmentions'
 import { Suspense } from 'react'
+import { documentUri } from '@/utils/standard-site'
 
 const WebmentionsLoading = () => (
   <>
@@ -132,6 +133,8 @@ const Page = async ({ params }: { params: Promise<{ uid: string }> }) => {
 
   return (
     <>
+      {/* React hoists this into <head>. See src/utils/standard-site.ts */}
+      <link rel="site.standard.document" href={documentUri(slug, date)} />
       <Article
         post={post}
         socialSharing={socialSharing}

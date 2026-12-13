@@ -1,0 +1,76 @@
+name: Standard.site
+
+# Mirrors posts to atproto as site.standard.* records.
+# See scripts/publish-standard-site.ts and src/utils/standard-site.ts.
+#
+# - Pull requests: dry run against the live records, so parsing problems and
+#   the record diff show up before merge. No secrets needed.
+# - Pushes to main (and manual runs): publish.
+
+on:
+  push:
+    branches:
+      - main
+    paths: &paths
+      - 'content/posts/**'
+      - 'src/images/articles/**'
+      - 'src/app/icon.svg'
+      - 'src/utils/standard-site.ts'
+      - 'scripts/publish-standard-site.ts'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.github/workflows/standard-site.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+# Never run two publishes at once, and never cancel one halfway through
+concurrency:
+  group: standard-site-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: ${{ github.event_name == 'pull_request' && 'Dry run' || 'Publish' }}
+    runs-on: avrea-ubuntu-latest-1-vcpu
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Cache Yarn
+        uses: actions/cache@v4
+        with:
+          path: ~/.yarn/berry/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      # The script only needs pure JS packages plus sharp's prebuilt binary, so
+      # skip build scripts (Puppeteer's Chrome download, etc.) to keep this
+      # fast on a single core.
+      - name: Install dependencies
+        run: yarn install --immutable --mode=skip-build
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+      - name: Dry run
+        if: github.event_name == 'pull_request'
+        run: yarn standard-site:publish --dry-run
+
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        run: yarn standard-site:publish
+        env:
+          ATPROTO_APP_PASSWORD: ${{ secrets.ATPROTO_APP_PASSWORD }}
