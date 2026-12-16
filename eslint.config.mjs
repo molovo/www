@@ -4,7 +4,7 @@ import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need
 
 const eslintConfig = [
   {
-    ignores: ['.next/**', 'next-env.d.ts'],
+    ignores: ['.next/**', 'next-env.d.ts', 'src/vendor/**'],
   },
   ...nextCoreWebVitals,
   ...nextTypescript,

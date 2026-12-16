@@ -1,0 +1,24 @@
+@use '../setup/vars' as *
+
+.subscribe
+  align-items: center
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent)
+  display: flex
+  flex-wrap: wrap
+  gap: ($baseline * .5) $baseline
+  justify-content: space-between
+  margin: var(--spacing) auto 0
+  max-width: $contentWidth
+  padding-top: $baseline
+
+  &__text
+    flex: 1 1 20em
+    margin: 0
+
+  &__button
+    --sequoia-accent-color: #{$red}
+    --sequoia-border-radius: 6px
+    font-family: $font-primary
+
+    &::part(button)
+      font-weight: 700
