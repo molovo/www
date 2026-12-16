@@ -303,6 +303,7 @@ Posts are published to the @molovo.co atproto repo using the [Standard.site](htt
 - Changing a post's slug or date changes its record key, so it becomes a new record
 - `PUBLICATION_RKEY` must never change once published
 - Only `content/posts` is published. Case studies are not
+- Posts end with a Subscribe button (`src/components/subscribe.tsx`), Sequoia's `<sequoia-subscribe>` web component, vendored in `src/vendor/sequoia` (MIT; re-copy from a newer `sequoia-cli` release to update, don't edit). It writes a `site.standard.graph.subscription` record to the reader's own repo, with sign-in through sequoia.pub's hosted OAuth
 
 ## 🚀 Build & Deployment
 
