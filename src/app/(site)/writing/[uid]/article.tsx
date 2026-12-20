@@ -2,6 +2,7 @@
 
 import useHeaderStyle from '@/hooks/use-header-style'
 import Image from '@/components/image'
+import Subscribe from '@/components/subscribe'
 import swash from '@/utils/swash'
 import ArticleType from '@/types/article'
 import { CSSProperties, ReactNode } from 'react'
@@ -72,6 +73,8 @@ const Article = ({
           {socialSharing}
           <div className="content__inner">{content}</div>
         </div>
+
+        <Subscribe />
       </div>
 
       {webmentions}
