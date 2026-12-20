@@ -1,2 +1,9 @@
 User-agent: *
 Allow: /
+
+# Meta's AI search crawler fetches every srcset width of every image on
+# each visit, which made up most of the site's bandwidth. Pages stay
+# crawlable; optimised images don't. This doesn't affect
+# facebookexternalhit, which builds link previews.
+User-agent: meta-webindexer
+Disallow: /_next/image
