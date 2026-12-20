@@ -2,8 +2,7 @@
 
 import Link from '@/components/link'
 import useHeaderStyle from '@/hooks/use-header-style'
-import image from '@/images/errors/404.webp'
-import Image from '@/components/image'
+import AutoplayVideo from '@/components/autoplay-video'
 import { usePathname } from 'next/navigation'
 
 const NotFound = () => {
@@ -36,12 +35,12 @@ const NotFound = () => {
       </div>
 
       <figure className="error__image">
-        <Image
-          src={image}
-          alt="404"
-          loading="eager"
-          unoptimized
-          zoomable={false}
+        <AutoplayVideo
+          src="/video/errors/404.mp4"
+          poster="/video/errors/404-poster.webp"
+          width={720}
+          height={720}
+          aria-hidden="true"
         />
       </figure>
     </section>
